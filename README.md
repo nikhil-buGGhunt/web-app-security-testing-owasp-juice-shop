@@ -1,44 +1,40 @@
-# Web Application Security Testing using OWASP Juice Shop
+# 🔐 Web Application Security Testing – OWASP Juice Shop
 
-## 📌 Overview
-This project demonstrates practical web application security testing by identifying a DOM-based Cross-Site Scripting (XSS) vulnerability in OWASP Juice Shop.
+## 📌 Project Overview
+This project demonstrates hands-on web application security testing using OWASP Juice Shop. The goal was to identify and exploit vulnerabilities in a controlled environment.
 
-## 🧪 Vulnerability Type
-- DOM-Based Cross-Site Scripting (XSS)
+---
 
-## ⚙️ Tools Used
-- Burp Suite
-- OWASP Juice Shop
-- Web Browser (Firefox/Chrome)
+## 🎯 Objective
+- Perform real-world web security testing  
+- Identify vulnerabilities in a web application  
+- Understand how attackers exploit input fields  
+- Document findings professionally  
 
-## 🚀 Steps to Reproduce
+---
 
-1. Run the OWASP Juice Shop application locally
-2. Open the following URL in browser:
+## 🛠️ Tools & Technologies Used
+- Burp Suite (for intercepting HTTP requests)
+- OWASP Juice Shop (vulnerable web application)
+- Node.js
+- Git & GitHub
 
-http://127.0.0.1:3000/#/search?q=<iframe src="javascript:alert(1)">
+---
 
-3. Observe that a JavaScript alert popup is triggered
+## 🚨 Vulnerability Identified: Cross-Site Scripting (XSS)
 
-## 📸 Proof of Concept
+### 🔍 Description
+Cross-Site Scripting (XSS) is a web vulnerability that allows attackers to inject malicious scripts into web applications. These scripts can execute in the victim's browser.
 
-### Payload Injection
-![Payload](screenshots/payload.png)
+---
 
-### XSS Execution (Popup)
-![Popup](screenshots/popup.png)
+## ⚙️ Steps to Reproduce
 
-## 🎯 Impact
-- Execution of arbitrary JavaScript in victim's browser
-- Potential session hijacking
-- Sensitive data exposure
+1. Open OWASP Juice Shop in browser  
+2. Configure Burp Suite proxy (127.0.0.1:8080)  
+3. Intercept HTTP request using Burp  
+4. Locate input field (search/login)  
+5. Inject payload:
 
-## 🛡️ Mitigation
-- Proper input validation and sanitization
-- Output encoding
-- Secure DOM handling
-
-## 📚 Learning Outcome
-- Understanding of DOM-based XSS
-- Hands-on experience with Burp Suite
-- Practical exposure to web application vulnerabilities 
+```html
+<script>alert('XSS')</script>
